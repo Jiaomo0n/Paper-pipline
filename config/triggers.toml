@@ -1,0 +1,42 @@
+[paper-pipeline]
+priority = 5
+suppress = []
+
+# 搜索
+triggers_cn = [
+    "搜论文", "查文献", "检索", "文献检索", "学术搜索",
+    "帮我找几篇", "有没有关于", "找文献", "搜索文献",
+    "查一下.*论文", "检索.*文献", "有没有.*研究",
+]
+triggers_en = [
+    "search papers", "find papers", "literature search",
+    "academic search", "search about", "find articles",
+    "papers about", "research on",
+]
+
+# Zotero
+triggers_cn_zotero = [
+    "导入文献", "从Zotero导入", "从zotero导入", "导入文献",
+    "检查文献", "文献去重", "扫描Zotero",
+]
+
+# 手动
+triggers_cn_manual = [
+    "读论文", "精读论文", "翻译论文", "论文翻译",
+    "这篇论文", "这个论文", "读这篇",
+]
+triggers_en_manual = [
+    "read paper", "translate paper", "deep read",
+    "read this paper",
+]
+
+# URL
+triggers_url = [
+    "读URL", "解析网页", "提取网页", "这篇网页",
+    "parse URL", "extract webpage",
+]
+
+# 精读标记（叠加在其他触发词上）
+deep_read_markers = [
+    "精读", "双语对照", "nature-reader", "deep read",
+]

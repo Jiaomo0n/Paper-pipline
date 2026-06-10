@@ -1,0 +1,44 @@
+name: paper-pipeline
+version: 1.0.0
+description: >
+  Unified literature pipeline: multi-source search, Zotero import, manual PDF/DOI,
+  and URL parsing all sharing the same downstream (MinerU parse -> LLM translate ->
+  optional deep-read -> CC ingest). Supports two output tiers: simplified translation
+  (default) and nature-reader bilingual format (opt-in with 精读 keyword).
+
+always_load:
+  - static/core/tools.md
+  - static/core/routing-and-ops.md
+  - static/core/output-contract.md
+
+axes:
+  workflow:
+    detect: |
+      Map the user's need to one or more workflows:
+        multi-source-search — search papers across CrossRef, PubMed, arXiv
+        zotero-scan — scan Zotero for new papers, cross-check with Vault
+        manual-pdf-doi — read a specific PDF file or DOI/arXiv identifier
+        url-parse — extract and translate a webpage (publisher HTML, preprint)
+        read-deep — upgrade a simplified translation to nature-reader bilingual format
+      Also scan for the 精读/deep-read flag: if the user includes "精读", "双语对照",
+      "nature-reader", "deep read", or "全文翻译" (not just 翻译), set __deep_read=true.
+      This flag causes the downstream pipeline to also load wf5-read-deep after translation.
+      State the detected workflow(s) and the deep_read flag in one short line.
+    values:
+      multi-source-search: references/workflows/wf1-multi-source-search.md
+      zotero-scan: references/workflows/wf2-zotero-scan.md
+      manual-pdf-doi: references/workflows/wf3-manual-pdf-doi.md
+      url-parse: references/workflows/wf4-url-parse.md
+      read-deep: references/workflows/wf5-read-deep.md
+    multi: true
+
+references:
+  on_demand:
+    - condition: MinerU API usage, error codes, and troubleshooting
+      path: references/mineru-guide.md
+    - condition: LLM translation rules for simplified mode
+      path: references/translation-guide.md
+    - condition: search source reliability tiers and fallback routing (used by wf1)
+      path: references/source-tiers.md
+    - condition: no-MCP fallback discovery search via OpenAlex (stdlib-only)
+      path: scripts/academic_search.py
